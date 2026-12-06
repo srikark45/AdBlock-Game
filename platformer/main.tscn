@@ -5,9 +5,9 @@
 [ext_resource type="Theme" uid="uid://dqemfcn7a82bj" path="res://platformer/background_text_theme.tres" id="2_hqbv0"]
 [ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="3_v0uhk"]
 [ext_resource type="PackedScene" path="res://ads/ad.tscn" id="4_ad"]
-[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="7_pad"]
 [ext_resource type="Script" uid="uid://vbk1lhn3lhe6" path="res://platformer/page_camera.gd" id="5_camera"]
 [ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="6_84s7p"]
+[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="7_pad"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bj4t2"]
 size = Vector2(230, 26)
@@ -17,9 +17,6 @@ size = Vector2(214, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dxk18"]
 size = Vector2(1136, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0uhk"]
-size = Vector2(58, 660)
 
 [sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
 normal = Vector2(1, 0)
@@ -65,22 +62,6 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=862014413]
 shape = SubResource("RectangleShape2D_dxk18")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=711736562]
-position = Vector2(1046, 321)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=39758719]
-position = Vector2(-944, 1)
-shape = SubResource("RectangleShape2D_v0uhk")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=148235829]
-position = Vector2(1046, 321)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1236331098]
-position = Vector2(-67, -6)
-shape = SubResource("RectangleShape2D_v0uhk")
-
 [node name="PauseMenu" parent="." unique_id=1101973040 instance=ExtResource("3_v0uhk")]
 
 [node name="PageEdges" type="StaticBody2D" parent="." unique_id=1067612392]
@@ -94,19 +75,18 @@ shape = SubResource("LeftEdge")
 position = Vector2(1148, 0)
 shape = SubResource("RightEdge")
 
-[node name="FloorAd" parent="." instance=ExtResource("4_ad")]
+[node name="FloorAd" parent="." unique_id=509004042 instance=ExtResource("4_ad")]
 position = Vector2(395, 422)
-text = "BUY NOW!"
 
-[node name="LinkAd" parent="." instance=ExtResource("4_ad")]
+[node name="LinkAd" parent="." unique_id=871194363 instance=ExtResource("4_ad")]
 position = Vector2(760, 260)
 text = "CLICK ME"
 
-[node name="TopAd" parent="." instance=ExtResource("4_ad")]
+[node name="TopAd" parent="." unique_id=884356470 instance=ExtResource("4_ad")]
 position = Vector2(385, 105)
 text = "HOT DEALS"
 
-[node name="JumpPad" parent="." instance=ExtResource("7_pad")]
+[node name="JumpPad" parent="." unique_id=1225359257 instance=ExtResource("7_pad")]
 position = Vector2(230, 484)
 launch_speed = 2300.0
 

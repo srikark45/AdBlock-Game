@@ -6,6 +6,7 @@
 script = ExtResource("1_oh8u7")
 
 [node name="Panel" type="Panel" parent="." unique_id=2064498976]
+visible = false
 custom_minimum_size = Vector2(260, 180)
 anchors_preset = 8
 anchor_left = 0.5

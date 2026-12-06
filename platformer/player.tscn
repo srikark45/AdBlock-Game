@@ -1,31 +1,227 @@
 [gd_scene format=3 uid="uid://cs3gab64wevu0"]
 
 [ext_resource type="Script" uid="uid://cqqhjhpfre3j8" path="res://platformer/player.gd" id="1_dsss6"]
-[ext_resource type="SpriteFrames" uid="uid://c6sfaletdftdx" path="res://platformer/player_frames.tres" id="2_dsss6"]
+[ext_resource type="Texture2D" uid="uid://b7qgfg5cegc7c" path="res://player_anim/player_spritesheet.png" id="2_dsss6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mqvok"]
-size = Vector2(67, 94)
+size = Vector2(115, 277.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0h62n"]
-size = Vector2(67, 28)
+size = Vector2(180, 90)
+
+[sub_resource type="Animation" id="Animation_ni0jc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_onxs0"]
+resource_name = "fall"
+length = 0.001
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_dsss6"]
+resource_name = "floor-slide"
+length = 0.001
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
+[sub_resource type="Animation" id="Animation_7hary"]
+resource_name = "idle"
+length = 0.001
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_mqt2r"]
+resource_name = "jump"
+length = 0.001
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_eg13l"]
+resource_name = "run"
+length = 0.45833334
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.041666664, 0.08333333, 0.124999985, 0.16666664, 0.20833331, 0.24999997, 0.29166666, 0.3333333, 0.37499997, 0.41666666, 0.45833337, 0.50000006, 0.5416667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_601m7"]
+resource_name = "stomp"
+length = 0.33333668405152855
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"on_stomp_land"
+}, {
+"args": [],
+"method": &"on_stomp_end"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6tube"]
+resource_name = "wall-slide"
+length = 0.001
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(35, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_16l88"]
+_data = {
+&"RESET": SubResource("Animation_ni0jc"),
+&"fall": SubResource("Animation_onxs0"),
+&"floor-slide": SubResource("Animation_dsss6"),
+&"idle": SubResource("Animation_7hary"),
+&"jump": SubResource("Animation_mqt2r"),
+&"run": SubResource("Animation_eg13l"),
+&"stomp": SubResource("Animation_601m7"),
+&"wall-slide": SubResource("Animation_6tube")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=184569890]
+scale = Vector2(0.4, 0.4)
 collision_mask = 3
 script = ExtResource("1_dsss6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612764098]
-position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_mqvok")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1637349795]
-sprite_frames = ExtResource("2_dsss6")
-animation = &"walk"
-autoplay = "walk"
 
 [node name="StompArea" type="Area2D" parent="." unique_id=517613487]
 collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=1430009631]
-position = Vector2(0.5, 60)
+position = Vector2(40, 180)
+scale = Vector2(0.99999917, 0.99999917)
 shape = SubResource("RectangleShape2D_0h62n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=771095970]
+libraries/ = SubResource("AnimationLibrary_16l88")
+autoplay = &"idle"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1437459390]
+position = Vector2(0, -7)
+texture = ExtResource("2_dsss6")
+hframes = 18
+frame = 4
+region_enabled = true
+region_rect = Rect2(0, 0, 4644, 301)
