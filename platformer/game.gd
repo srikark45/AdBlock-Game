@@ -51,6 +51,7 @@ func _target_stomped():
 		hud.set_ads(stomp_targets_remaining)
 	if stomp_targets_remaining == 0:
 		finished = true
+		Sfx.play("victory")
 		victory_screen.show_results(elapsed, target_time)
 
 
@@ -59,6 +60,7 @@ func player_died() -> void:
 	if finished:
 		return
 	finished = true
+	Sfx.play("death")
 	var layer := CanvasLayer.new()
 	layer.layer = 50
 	layer.add_to_group("end_screen")  # stops the pause menu opening

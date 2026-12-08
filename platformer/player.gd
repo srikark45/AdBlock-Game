@@ -47,6 +47,7 @@ func die():
 		get_tree().create_timer(0.8).timeout.connect(get_tree().reload_current_scene)
 
 func on_stomp_land(): # called from animation
+	Sfx.play("stomp")
 	for stompable in $StompArea.get_overlapping_areas():
 		stompable.receive_stomp() # Everything in collision layer 4 should implement this!
 func on_stomp_end(): # called from animation
@@ -95,6 +96,7 @@ func _physics_process(_delta):
 				velocity = wall_jump_impulse_horizontal * x_dir * Vector2.RIGHT \
 						+ wall_jump_impulse_vertical * up_direction
 			jump_time = 0
+			Sfx.play("jump")
 			coyote_time = 999
 			jump_input_held_time = 2 # prevents wall jump from instantly triggering
 		jump_input_held_time += _delta

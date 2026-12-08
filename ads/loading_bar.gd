@@ -70,6 +70,7 @@ func _process(_delta: float) -> void:
 
 
 func _spawn() -> void:
+	Sfx.play("loaded")
 	var ad := spawn_scene.instantiate()
 	if "size" in ad:
 		ad.size = size

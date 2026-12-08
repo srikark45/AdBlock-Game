@@ -18,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as CharacterBody2D
 	var speed := stomp_launch_speed if player.get("is_stomping") else launch_speed
 	# Keep sideways speed, replace vertical speed with the launch.
+	Sfx.play("pad")
 	player.velocity = player.velocity.slide(player.up_direction) + player.up_direction * speed
 	# End the stomp, or player.gd would keep forcing the player downward.
 	player.set("is_stomping", false)

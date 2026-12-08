@@ -11,6 +11,9 @@ func _ready() -> void:
 	$Panel/VBox/Resume.pressed.connect(_resume)
 	$Panel/VBox/Restart.pressed.connect(_restart)
 	$Panel/VBox/Quit.pressed.connect(_quit)
+	var slider: HSlider = $Panel/VBox/Volume/Slider
+	slider.value = SaveData.get_setting("volume", 0.8)
+	slider.value_changed.connect(_on_volume_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().get_first_node_in_group("end_screen") != null:
@@ -32,6 +35,11 @@ func pause() -> void:
 
 func restart() -> void:
 	_restart()
+
+func _on_volume_changed(v: float) -> void:
+	Sfx.set_volume(v)
+	Sfx.play("click")  # so you can hear the new level
+	SaveData.set_setting("volume", v)
 
 func _pause() -> void:
 	get_tree().paused = true

@@ -49,6 +49,7 @@ func _update_layout() -> void:
 ##  - ads can be closed in any order without losing a step needed to climb.
 func _on_close_button_stomped() -> void:
 	closed.emit()
+	Sfx.play("close")
 	$Panel.hide()
 	var shape: CollisionShape2D = $Body/CollisionShape2D
 	(shape.shape as RectangleShape2D).size = Vector2(size.x, 12)
