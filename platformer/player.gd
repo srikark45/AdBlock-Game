@@ -29,6 +29,9 @@ var is_stomping = false
 var is_dead = false
 
 ## Called by hazards (malware ads, viruses). The level reloads shortly after.
+func _ready():
+	add_to_group("player")
+
 func die():
 	if is_dead:
 		return

@@ -30,6 +30,7 @@ func _ready() -> void:
 	_sounds["victory"] = _make([
 		_sweep(523, 523, 0.1, "square", 0.22), _sweep(659, 659, 0.1, "square", 0.22),
 		_sweep(784, 784, 0.1, "square", 0.22), _sweep(1047, 1047, 0.32, "square", 0.22)])
+	_sounds["shoot"] = _make([_sweep(1400, 500, 0.1, "square", 0.16)])
 	_sounds["click"] = _make([_sweep(900, 900, 0.03, "square", 0.15)])
 
 

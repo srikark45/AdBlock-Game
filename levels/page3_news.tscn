@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
 [ext_resource type="PackedScene" path="res://hazards/lethal_ad.tscn" id="lethal"]
 [ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
+[ext_resource type="PackedScene" path="res://ads/shooting_ad.tscn" id="shooter"]
 
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(1152, 40)
@@ -24,7 +25,7 @@ normal = Vector2(-1, 0)
 
 [node name="NewsPage" type="Node2D"]
 script = ExtResource("game")
-target_time = 60
+target_time = 65
 page_url = "https://dailyscroll.news/breaking"
 
 [node name="Background" type="ColorRect" parent="."]
@@ -193,19 +194,19 @@ size = Vector2(130, 78)
 text = "READ MORE"
 
 [node name="Ad2" parent="." instance=ExtResource("ad")]
-position = Vector2(980, -600)
-size = Vector2(130, 78)
-text = "SPONSORED"
-
-[node name="Ad3" parent="." instance=ExtResource("ad")]
 position = Vector2(10, -1060)
 size = Vector2(110, 78)
 text = "WOW #7"
 
-[node name="Ad4" parent="." instance=ExtResource("ad")]
+[node name="Ad3" parent="." instance=ExtResource("ad")]
 position = Vector2(430, -1280)
 size = Vector2(200, 78)
 text = "SUBSCRIBE!"
+
+[node name="ShootingAd" parent="." instance=ExtResource("shooter")]
+position = Vector2(980, -600)
+size = Vector2(140, 78)
+text = "YOU'VE GOT MAIL!"
 
 [node name="LoadingBar" parent="." instance=ExtResource("bar")]
 position = Vector2(40, -140)

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="1_ad"]
+[ext_resource type="Script" path="res://ads/shooting_ad.gd" id="2_shoot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shoot"]
+bg_color = Color(1, 0.88, 0.95, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.2, 0.5, 1)
+
+[node name="ShootingAd" instance=ExtResource("1_ad")]
+script = ExtResource("2_shoot")
+text = "YOU'VE GOT MAIL!"
+
+[node name="Panel" parent="." index="0"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_shoot")

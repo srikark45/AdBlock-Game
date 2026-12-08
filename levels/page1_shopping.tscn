@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
 [ext_resource type="PackedScene" path="res://hazards/lethal_ad.tscn" id="lethal"]
 [ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
+[ext_resource type="PackedScene" path="res://ads/shooting_ad.tscn" id="shooter"]
 
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(1152, 40)
