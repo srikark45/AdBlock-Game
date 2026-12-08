@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://vbk1lhn3lhe6" path="res://platformer/page_camera.gd" id="5_camera"]
 [ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="6_84s7p"]
 [ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="7_pad"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="9_jqg2s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bj4t2"]
 size = Vector2(230, 26)
@@ -97,3 +98,5 @@ script = ExtResource("5_camera")
 player = NodePath("../Player")
 
 [node name="VictoryScreen" parent="." unique_id=710399741 instance=ExtResource("6_84s7p")]
+
+[node name="HUD" parent="." unique_id=1514593231 instance=ExtResource("9_jqg2s")]

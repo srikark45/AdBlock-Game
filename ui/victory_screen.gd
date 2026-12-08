@@ -16,9 +16,14 @@ func _ready() -> void:
 	$Panel/VBox/Quit.pressed.connect(_quit)
 
 func show_results(clear_time: float, target_time: float) -> void:
-	add_to_group("end_screen")  
+	add_to_group("end_screen")
+	var rank := _rank_for(clear_time, target_time)
+	var level := get_tree().current_scene.scene_file_path
+	var is_record := SaveData.record_result(level, clear_time, rank)
 	time_label.text = "Time: %s (target %s)" % [_fmt(clear_time), _fmt(target_time)]
-	rank_label.text = "Rank: %s" % _rank_for(clear_time, target_time)
+	if is_record:
+		time_label.text += "  NEW BEST!"
+	rank_label.text = "Rank: %s" % rank
 	next_button.visible = next_level_scene != ""
 	get_tree().paused = true
 	panel.show()

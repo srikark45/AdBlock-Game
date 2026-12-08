@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://denbayg3d3xfb"]
+
+[ext_resource type="Script" uid="uid://comhkvxwkmx8a" path="res://ui/hud.gd" id="1_rbyyf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1514593231]
+script = ExtResource("1_rbyyf")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=2037213138]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=1759270899]
+layout_mode = 2
+
+[node name="AdsLabel" type="Label" parent="Margin/HBox" unique_id=133667070]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Ads left: 0"
+
+[node name="TimeLabel" type="Label" parent="Margin/HBox" unique_id=1749804926]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "0:00.00"
+horizontal_alignment = 2
