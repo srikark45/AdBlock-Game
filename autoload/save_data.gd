@@ -26,6 +26,15 @@ func get_best_time(level: String) -> float:
 func get_best_rank(level: String) -> String:
 	return data["levels"].get(level, {}).get("rank", "")
 
+func get_setting(key: String, default):
+	return data.get("settings", {}).get(key, default)
+
+func set_setting(key: String, value) -> void:
+	if not data.has("settings"):
+		data["settings"] = {}
+	data["settings"][key] = value
+	save_data()
+
 ## Returns true if this run is a new best.
 func record_result(level: String, time: float, rank: String) -> bool:
 	var best := get_best_time(level)

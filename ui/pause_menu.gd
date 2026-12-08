@@ -6,20 +6,40 @@ extends CanvasLayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps working while the tree is paused
+	add_to_group("pause_menu")  # the HUD's Pause/Restart buttons find it this way
 	panel.hide()
 	$Panel/VBox/Resume.pressed.connect(_resume)
 	$Panel/VBox/Restart.pressed.connect(_restart)
 	$Panel/VBox/Quit.pressed.connect(_quit)
+	var slider: HSlider = $Panel/VBox/Volume/Slider
+	slider.value = SaveData.get_setting("volume", 0.8)
+	slider.value_changed.connect(_on_volume_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().get_first_node_in_group("end_screen") != null:
 		return
-	if event.is_action_pressed("Pause"):
+	if event.is_action_pressed("Restart"):
+		get_viewport().set_input_as_handled()
+		_restart()
+	elif event.is_action_pressed("Pause"):
 		get_viewport().set_input_as_handled()
 		if get_tree().paused:
 			_resume()
 		else:
 			_pause()
+
+## Called by the HUD buttons.
+func pause() -> void:
+	if get_tree().get_first_node_in_group("end_screen") == null and not get_tree().paused:
+		_pause()
+
+func restart() -> void:
+	_restart()
+
+func _on_volume_changed(v: float) -> void:
+	Sfx.set_volume(v)
+	Sfx.play("click")  # so you can hear the new level
+	SaveData.set_setting("volume", v)
 
 func _pause() -> void:
 	get_tree().paused = true

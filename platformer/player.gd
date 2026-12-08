@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 const initial_speed = 250 # initial dash from a standstill
-const max_speed = 800
-const acceleration = 600 # when moving foward
-const deceleration = 1600 # when moving backward
-const friction_per_s = 1000 # when not moving
-const air_factor = 0.5 # reduce accleration in midair
+const max_speed = 560
+const acceleration = 1400 # when moving foward
+const deceleration = 3600 # when moving backward
+const friction_per_s = 4000 # when not moving: stop quickly so landings are precise
+const air_factor = 0.75 # reduce accleration in midair
 
 const run_anim_px_per_s = 50 * 24 # measured at 35*24, but fudged slightly
 
@@ -26,8 +26,31 @@ var coyote_time = 0 # how long since leaving the ground
 var last_surface_normal = Vector2.UP # last touched a wall vs. a floor
 
 var is_stomping = false
+var is_dead = false
+
+## Called by hazards (malware ads, viruses). The level reloads shortly after.
+func _ready():
+	add_to_group("player")
+
+func die():
+	if is_dead:
+		return
+	is_dead = true
+	is_stomping = false
+	set_physics_process(false)
+	set_process(false)
+	$AnimationPlayer.play("fall")
+	var t := create_tween().set_parallel()
+	t.tween_property(self, "modulate", Color(1, 0.2, 0.2, 0.0), 0.5)
+	t.tween_property(self, "position:y", position.y - 60, 0.5).set_ease(Tween.EASE_OUT)
+	var level := get_tree().get_first_node_in_group("level")
+	if level:
+		level.player_died()
+	else:
+		get_tree().create_timer(0.8).timeout.connect(get_tree().reload_current_scene)
 
 func on_stomp_land(): # called from animation
+	Sfx.play("stomp")
 	for stompable in $StompArea.get_overlapping_areas():
 		stompable.receive_stomp() # Everything in collision layer 4 should implement this!
 func on_stomp_end(): # called from animation
@@ -76,6 +99,7 @@ func _physics_process(_delta):
 				velocity = wall_jump_impulse_horizontal * x_dir * Vector2.RIGHT \
 						+ wall_jump_impulse_vertical * up_direction
 			jump_time = 0
+			Sfx.play("jump")
 			coyote_time = 999
 			jump_input_held_time = 2 # prevents wall jump from instantly triggering
 		jump_input_held_time += _delta

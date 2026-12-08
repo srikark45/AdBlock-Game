@@ -26,3 +26,8 @@ mono_crash.*.json
 
 # editor plugins
 addons/ai_assistant_hub
+# macOS
+.DS_Store
+
+# Export builds
+build/

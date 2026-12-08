@@ -42,6 +42,29 @@ func _update_layout() -> void:
 	$CloseButton.position = Vector2(size.x - 20, 16)
 
 
+## Closing leaves a thin "Ad closed" strip where the ad's top was, like the
+## placeholder a real site shows. It is a one-way platform, so:
+##  - the player keeps standing where they stomped (no falling onto, and
+##    accidentally stomping, the ad below), and
+##  - ads can be closed in any order without losing a step needed to climb.
 func _on_close_button_stomped() -> void:
 	closed.emit()
-	queue_free()
+	Sfx.play("close")
+	$Panel.hide()
+	var shape: CollisionShape2D = $Body/CollisionShape2D
+	(shape.shape as RectangleShape2D).size = Vector2(size.x, 12)
+	shape.position = Vector2(size.x / 2, 6)
+	shape.one_way_collision = true
+	var strip := ColorRect.new()
+	strip.color = Color(0.88, 0.88, 0.9)
+	strip.size = Vector2(size.x, 20)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label := Label.new()
+	label.text = "Ad closed"
+	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_color_override("font_color", Color(0.45, 0.45, 0.5))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.size = strip.size
+	strip.add_child(label)
+	add_child(strip)
