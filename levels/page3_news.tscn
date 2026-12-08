@@ -1,18 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbyfu15ia23wk"]
 
-[ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="game"]
-[ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="player"]
-[ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="pause"]
-[ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="victory"]
-[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="hud"]
-[ext_resource type="Script" uid="uid://vbk1lhn3lhe6" path="res://platformer/page_camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://ads/ad.tscn" id="ad"]
-[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="pad"]
 [ext_resource type="PackedScene" path="res://ads/loading_bar.tscn" id="bar"]
-[ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
+[ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://hazards/lethal_ad.tscn" id="lethal"]
-[ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
+[ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
+[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="pad"]
+[ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://ads/shooting_ad.tscn" id="shooter"]
+[ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="victory"]
+[ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
 
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(1152, 40)
@@ -23,12 +22,12 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
 normal = Vector2(-1, 0)
 
-[node name="NewsPage" type="Node2D"]
+[node name="NewsPage" type="Node2D" unique_id=1890279246]
 script = ExtResource("game")
 target_time = 70
 page_url = "https://dailyscroll.news/breaking"
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=438710523]
 z_index = -10
 offset_left = 4.0
 offset_top = -1450.0
@@ -37,7 +36,7 @@ offset_bottom = 648.0
 mouse_filter = 2
 color = Color(0.96, 0.95, 0.92, 1)
 
-[node name="Banner" type="ColorRect" parent="."]
+[node name="Banner" type="ColorRect" parent="." unique_id=1676231565]
 z_index = -5
 offset_left = 4.0
 offset_top = -1450.0
@@ -46,7 +45,8 @@ offset_bottom = -1360.0
 mouse_filter = 2
 color = Color(0.15, 0.15, 0.2, 1)
 
-[node name="SiteName" type="Label" parent="Banner"]
+[node name="SiteName" type="Label" parent="Banner" unique_id=372248500]
+layout_mode = 0
 offset_left = 40.0
 offset_top = 14.0
 offset_right = 1100.0
@@ -56,7 +56,7 @@ theme_override_font_sizes/font_size = 44
 text = "The Daily Scroll   All the news. All the ads."
 vertical_alignment = 1
 
-[node name="Footer" type="ColorRect" parent="."]
+[node name="Footer" type="ColorRect" parent="." unique_id=243695556]
 z_index = -5
 offset_left = 4.0
 offset_top = 600.0
@@ -65,7 +65,8 @@ offset_bottom = 648.0
 mouse_filter = 2
 color = Color(0.25, 0.25, 0.3, 1)
 
-[node name="FooterText" type="Label" parent="Footer"]
+[node name="FooterText" type="Label" parent="Footer" unique_id=2112922411]
+layout_mode = 0
 offset_left = 40.0
 offset_top = 10.0
 offset_right = 1100.0
@@ -74,7 +75,7 @@ theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
 theme_override_font_sizes/font_size = 16
 text = "© 2026 The Daily Scroll   |   About   |   Privacy   |   Terms   |   Cookie settings"
 
-[node name="Text" type="Label" parent="."]
+[node name="Text" type="Label" parent="." unique_id=2091685253]
 z_index = -2
 offset_left = 60.0
 offset_top = 100.0
@@ -84,7 +85,7 @@ theme_override_colors/font_color = Color(0.75, 0.1, 0.1, 1)
 theme_override_font_sizes/font_size = 40
 text = "BREAKING"
 
-[node name="Text2" type="Label" parent="."]
+[node name="Text2" type="Label" parent="." unique_id=1190524533]
 z_index = -2
 offset_left = 60.0
 offset_top = 160.0
@@ -94,7 +95,7 @@ theme_override_colors/font_color = Color(0.2, 0.2, 0.25, 1)
 theme_override_font_sizes/font_size = 22
 text = "Local hero closes every pop-up on the page. Experts baffled."
 
-[node name="Text3" type="Label" parent="."]
+[node name="Text3" type="Label" parent="." unique_id=1532814649]
 z_index = -2
 offset_left = 60.0
 offset_top = 200.0
@@ -104,7 +105,7 @@ theme_override_colors/font_color = Color(0.15, 0.45, 0.2, 1)
 theme_override_font_sizes/font_size = 20
 text = "Tip: stomp the 'Select' box for a bigger launch."
 
-[node name="Text4" type="Label" parent="."]
+[node name="Text4" type="Label" parent="." unique_id=1137944847]
 z_index = -2
 offset_left = 640.0
 offset_top = -150.0
@@ -114,7 +115,7 @@ theme_override_colors/font_color = Color(0.35, 0.35, 0.38, 1)
 theme_override_font_sizes/font_size = 20
 text = "WEATHER: 100% chance of pop-ups"
 
-[node name="Text5" type="Label" parent="."]
+[node name="Text5" type="Label" parent="." unique_id=1173399755]
 z_index = -2
 offset_left = 60.0
 offset_top = -560.0
@@ -122,9 +123,10 @@ offset_right = 70.0
 offset_bottom = -550.0
 theme_override_colors/font_color = Color(0.35, 0.35, 0.38, 1)
 theme_override_font_sizes/font_size = 20
-text = "SPORTS: Ad-closing declared an\nOlympic sport"
+text = "SPORTS: Ad-closing declared an
+Olympic sport"
 
-[node name="Text6" type="Label" parent="."]
+[node name="Text6" type="Label" parent="." unique_id=1880160506]
 z_index = -2
 offset_left = 620.0
 offset_top = -940.0
@@ -132,124 +134,129 @@ offset_right = 630.0
 offset_bottom = -930.0
 theme_override_colors/font_color = Color(0.35, 0.35, 0.38, 1)
 theme_override_font_sizes/font_size = 20
-text = "OPINION: Why I stopped reading\nthe comments (they were all ads)"
+text = "OPINION: Why I stopped reading
+the comments (they were all ads)"
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1026546506]
 position = Vector2(576, 620)
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=807385647]
 shape = SubResource("floor_shape")
 
-[node name="PageEdges" type="StaticBody2D" parent="."]
+[node name="PageEdges" type="StaticBody2D" parent="." unique_id=1112111292]
 collision_layer = 2
 
-[node name="Left" type="CollisionShape2D" parent="PageEdges"]
+[node name="Left" type="CollisionShape2D" parent="PageEdges" unique_id=586109677]
 position = Vector2(4, 0)
 shape = SubResource("LeftEdge")
 
-[node name="Right" type="CollisionShape2D" parent="PageEdges"]
+[node name="Right" type="CollisionShape2D" parent="PageEdges" unique_id=124943530]
 position = Vector2(1148, 0)
 shape = SubResource("RightEdge")
 
-[node name="Link" parent="." instance=ExtResource("link")]
+[node name="Link" parent="." unique_id=799798640 instance=ExtResource("link")]
 position = Vector2(520, 90)
 text = "World"
 
-[node name="Link2" parent="." instance=ExtResource("link")]
+[node name="Link2" parent="." unique_id=296174271 instance=ExtResource("link")]
 position = Vector2(220, -20)
 text = "Politics"
 
-[node name="Link3" parent="." instance=ExtResource("link")]
+[node name="Link3" parent="." unique_id=1627802078 instance=ExtResource("link")]
 position = Vector2(300, -260)
 text = "Sports"
 
-[node name="Link4" parent="." instance=ExtResource("link")]
+[node name="Link4" parent="." unique_id=1007328606 instance=ExtResource("link")]
 position = Vector2(560, -370)
 text = "Weather"
 
-[node name="Link5" parent="." instance=ExtResource("link")]
+[node name="Link5" parent="." unique_id=274558063 instance=ExtResource("link")]
 position = Vector2(860, -490)
 text = "Tech"
 
-[node name="Link6" parent="." instance=ExtResource("link")]
+[node name="Link6" parent="." unique_id=2019368568 instance=ExtResource("link")]
 position = Vector2(700, -720)
 text = "Opinion"
 
-[node name="Link7" parent="." instance=ExtResource("link")]
+[node name="Link7" parent="." unique_id=1008220700 instance=ExtResource("link")]
 position = Vector2(160, -950)
 text = "Archive"
 
-[node name="Link8" parent="." instance=ExtResource("link")]
+[node name="Link8" parent="." unique_id=81105616 instance=ExtResource("link")]
 position = Vector2(170, -1170)
 text = "Top Stories"
 
-[node name="JumpPad" parent="." instance=ExtResource("pad")]
+[node name="JumpPad" parent="." unique_id=1255932650 instance=ExtResource("pad")]
 position = Vector2(950, 584)
 launch_speed = 2200
 
-[node name="Ad" parent="." instance=ExtResource("ad")]
+[node name="Ad" parent="." unique_id=1080464543 instance=ExtResource("ad")]
 position = Vector2(760, 200)
-size = Vector2(130, 78)
 text = "READ MORE"
 
-[node name="Ad2" parent="." instance=ExtResource("ad")]
+[node name="Ad2" parent="." unique_id=1896203637 instance=ExtResource("ad")]
 position = Vector2(10, -1060)
 size = Vector2(110, 78)
 text = "WOW #7"
 
-[node name="ShootingAd" parent="." instance=ExtResource("shooter")]
+[node name="ShootingAd" parent="." unique_id=870628946 instance=ExtResource("shooter")]
 position = Vector2(980, -600)
+fire_interval = 2.2
+shot_speed = 260.0
+fire_range = 600.0
 size = Vector2(140, 78)
-text = "YOU'VE GOT MAIL!"
 
-[node name="ShootingAd2" parent="." instance=ExtResource("shooter")]
+[node name="ShootingAd2" parent="." unique_id=1483641089 instance=ExtResource("shooter")]
 position = Vector2(430, -1280)
+fire_interval = 2.2
+shot_speed = 260.0
+fire_range = 320.0
 size = Vector2(200, 78)
 text = "NEWSLETTER! SIGN UP!"
-fire_range = 320.0
 
-[node name="LoadingBar" parent="." instance=ExtResource("bar")]
+[node name="LoadingBar" parent="." unique_id=1668983692 instance=ExtResource("bar")]
 position = Vector2(40, -140)
 size = Vector2(140, 78)
 ad_text = "BUFFERING... DONE"
-fill_time = 3.0
 
-[node name="LoadingBar2" parent="." instance=ExtResource("bar")]
+[node name="LoadingBar2" parent="." unique_id=1055416840 instance=ExtResource("bar")]
 position = Vector2(420, -830)
 size = Vector2(150, 78)
 ad_text = "AUTOPLAY VIDEO AD"
 fill_time = 4.0
 
-[node name="LethalAd" parent="." instance=ExtResource("lethal")]
+[node name="LethalAd" parent="." unique_id=831395670 instance=ExtResource("lethal")]
 position = Vector2(380, -560)
 size = Vector2(160, 50)
 text = "FREE PHONE!!"
 patrol = Vector2(320, 0)
-patrol_time = 2.0
 
-[node name="Virus" parent="." instance=ExtResource("virus")]
+[node name="Virus" parent="." unique_id=38755765 instance=ExtResource("virus")]
 position = Vector2(450, 575)
 patrol = Vector2(200, 0)
 patrol_time = 1.4
 
-[node name="Virus2" parent="." instance=ExtResource("virus")]
+[node name="Virus2" parent="." unique_id=467813709 instance=ExtResource("virus")]
 position = Vector2(330, -900)
 patrol = Vector2(0, 180)
 patrol_time = 1.2
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=1019958300 instance=ExtResource("player")]
 z_index = 100
 position = Vector2(100, 540)
 
-[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
-position = Vector2(576, 324)
-process_callback = 0
-script = ExtResource("camera")
-player = NodePath("../Player")
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=432105591]
+position = Vector2(0, -150)
+scale = Vector2(2.4999998, 2.4999998)
+limit_left = 1153
+limit_top = -1530
+limit_right = 0
+limit_bottom = 651
+position_smoothing_enabled = true
 
-[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+[node name="PauseMenu" parent="." unique_id=627173316 instance=ExtResource("pause")]
 
-[node name="VictoryScreen" parent="." instance=ExtResource("victory")]
+[node name="VictoryScreen" parent="." unique_id=650767770 instance=ExtResource("victory")]
 
-[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="HUD" parent="." unique_id=1773585784 instance=ExtResource("hud")]
