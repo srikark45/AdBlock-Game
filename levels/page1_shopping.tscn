@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="victory"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="Script" uid="uid://vbk1lhn3lhe6" path="res://platformer/page_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="ad"]
+[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="pad"]
+[ext_resource type="PackedScene" path="res://ads/loading_bar.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
+[ext_resource type="PackedScene" path="res://hazards/lethal_ad.tscn" id="lethal"]
+[ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1152, 40)
+
+[sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
+normal = Vector2(-1, 0)
+
+[node name="ShoppingPage" type="Node2D"]
+script = ExtResource("game")
+target_time = 25
+page_url = "https://www.bargainbin.shop/todays-deals"
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 4.0
+offset_top = -380.0
+offset_right = 1148.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(1.0, 0.97, 0.92, 1)
+
+[node name="Banner" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 4.0
+offset_top = -380.0
+offset_right = 1148.0
+offset_bottom = -290.0
+mouse_filter = 2
+color = Color(0.93, 0.45, 0.1, 1)
+
+[node name="SiteName" type="Label" parent="Banner"]
+offset_left = 40.0
+offset_top = 14.0
+offset_right = 1100.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
+text = "BargainBin   Deals you can't escape"
+vertical_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 4.0
+offset_top = 600.0
+offset_right = 1148.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="FooterText" type="Label" parent="Footer"]
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 1100.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "© 2026 BargainBin   |   About   |   Privacy   |   Terms   |   Cookie settings"
+
+[node name="Text" type="Label" parent="."]
+z_index = -2
+offset_left = 60.0
+offset_top = 340.0
+offset_right = 70.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.75, 0.15, 0.15, 1)
+theme_override_font_sizes/font_size = 20
+text = "Press S to stomp every ad to clear the page"
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(576, 620)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="PageEdges" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Left" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(4, 0)
+shape = SubResource("LeftEdge")
+
+[node name="Right" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(1148, 0)
+shape = SubResource("RightEdge")
+
+[node name="Link" parent="." instance=ExtResource("link")]
+position = Vector2(760, 470)
+text = "See all deals"
+
+[node name="Link2" parent="." instance=ExtResource("link")]
+position = Vector2(960, 350)
+text = "Electronics"
+
+[node name="Link3" parent="." instance=ExtResource("link")]
+position = Vector2(720, 230)
+text = "Garden"
+
+[node name="Link4" parent="." instance=ExtResource("link")]
+position = Vector2(200, 30)
+text = "Toys & Games"
+
+[node name="Ad" parent="." instance=ExtResource("ad")]
+position = Vector2(520, 522)
+size = Vector2(160, 78)
+text = "50% OFF!!!"
+
+[node name="Ad2" parent="." instance=ExtResource("ad")]
+position = Vector2(430, 120)
+size = Vector2(130, 78)
+text = "HOT DEALS"
+
+[node name="Ad3" parent="." instance=ExtResource("ad")]
+position = Vector2(20, -80)
+size = Vector2(150, 78)
+text = "LIMITED OFFER"
+
+[node name="Player" parent="." instance=ExtResource("player")]
+z_index = 100
+position = Vector2(100, 540)
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(576, 324)
+process_callback = 0
+script = ExtResource("camera")
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("victory")]
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

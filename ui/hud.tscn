@@ -2,32 +2,83 @@
 
 [ext_resource type="Script" uid="uid://comhkvxwkmx8a" path="res://ui/hud.gd" id="1_rbyyf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0.93, 0.94, 0.96, 0.95)
+border_width_bottom = 2
+border_color = Color(0.75, 0.76, 0.8, 1)
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_url"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.7, 0.75, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 14.0
+content_margin_right = 14.0
+
 [node name="HUD" type="CanvasLayer" unique_id=1514593231]
 script = ExtResource("1_rbyyf")
 
-[node name="Margin" type="MarginContainer" parent="." unique_id=2037213138]
+[node name="Margin" type="PanelContainer" parent="." unique_id=2037213138]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 23.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
 
-[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=1759270899]
+[node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
 
-[node name="AdsLabel" type="Label" parent="Margin/HBox" unique_id=133667070]
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox" unique_id=1759270899]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_constants/separation = 16
+
+[node name="AdsLabel" type="Label" parent="Margin/VBox/HBox" unique_id=133667070]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 22
 text = "Ads left: 0"
 
-[node name="TimeLabel" type="Label" parent="Margin/HBox" unique_id=1749804926]
+[node name="UrlLabel" type="Label" parent="Margin/VBox/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.3, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_url")
+text = "https://"
+vertical_alignment = 1
+clip_text = true
+
+[node name="TimeLabel" type="Label" parent="Margin/VBox/HBox" unique_id=1749804926]
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "0:00.00"
 horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="Margin/VBox/HBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Pause (Esc)"
+
+[node name="RestartButton" type="Button" parent="Margin/VBox/HBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Restart (R)"
+
+[node name="Objective" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.35, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "Press S to stomp every ad to clear the page"

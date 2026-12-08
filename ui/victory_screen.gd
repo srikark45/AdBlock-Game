@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 @export_file("*.tscn") var level_select_scene := "res://ui/level_select.tscn"
-@export_file("*.tscn") var next_level_scene := ""  # set per level; empty hides the Next button
+## Optional override. When empty, the next page in Levels.LIST is used.
+@export_file("*.tscn") var next_level_scene := ""
 
 @onready var panel: Control = $Panel
 @onready var time_label: Label = $Panel/VBox/TimeLabel
@@ -24,7 +25,11 @@ func show_results(clear_time: float, target_time: float) -> void:
 	if is_record:
 		time_label.text += "  NEW BEST!"
 	rank_label.text = "Rank: %s" % rank
+	if next_level_scene == "":
+		next_level_scene = Levels.next_path(level)
 	next_button.visible = next_level_scene != ""
+	if not next_button.visible and Levels.index_of(level) == Levels.LIST.size() - 1:
+		$Panel/VBox/Title.text = "All pages cleared! The internet is ad-free."
 	get_tree().paused = true
 	panel.show()
 	if next_button.visible:

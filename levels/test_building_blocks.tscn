@@ -1,13 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d02a75oh41ueu"]
 
 [ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="1_dxk18"]
 [ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="1_qt604"]
 [ext_resource type="Theme" uid="uid://dqemfcn7a82bj" path="res://platformer/background_text_theme.tres" id="2_hqbv0"]
 [ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="3_v0uhk"]
-[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="7_ad"]
-[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="8_pad"]
 [ext_resource type="Script" uid="uid://vbk1lhn3lhe6" path="res://platformer/page_camera.gd" id="5_camera"]
 [ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="6_84s7p"]
+[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="7_ad"]
+[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="8_pad"]
+[ext_resource type="PackedScene" path="res://ads/loading_bar.tscn" id="9_ijwl6"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="10_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bj4t2"]
 size = Vector2(230, 26)
@@ -102,15 +104,20 @@ player = NodePath("../Player")
 
 [node name="VictoryScreen" parent="." unique_id=710399741 instance=ExtResource("6_84s7p")]
 
-[node name="HighAd" parent="." instance=ExtResource("7_ad")]
+[node name="HighAd" parent="." unique_id=1033221724 instance=ExtResource("7_ad")]
 position = Vector2(140, 250)
 size = Vector2(130, 117)
 text = "HOT DEALS"
 
-[node name="SmallAd" parent="." instance=ExtResource("7_ad")]
+[node name="SmallAd" parent="." unique_id=274278958 instance=ExtResource("7_ad")]
 position = Vector2(810, 175)
-size = Vector2(130, 78)
 text = "CLICK ME"
 
-[node name="JumpPad" parent="." instance=ExtResource("8_pad")]
+[node name="JumpPad" parent="." unique_id=1949564897 instance=ExtResource("8_pad")]
 position = Vector2(330, 484)
+
+[node name="LoadingBar" parent="." unique_id=1878035500 instance=ExtResource("9_ijwl6")]
+position = Vector2(620, 334)
+ad_text = "LOADED!"
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
