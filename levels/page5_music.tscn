@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="ad"]
+[ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://platformer/marquee.tscn" id="marquee"]
+[ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="victory"]
+
+[ext_resource type="PackedScene" path="res://ads/jump_pad.tscn" id="pad"]
+[ext_resource type="PackedScene" path="res://ads/loading_bar.tscn" id="buffer"]
+
+[ext_resource type="PackedScene" path="res://hazards/virus.tscn" id="virus"]
+
+[sub_resource type="StyleBoxFlat" id="vinyl"]
+bg_color = Color(0.09, 0.1, 0.15, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="record_label"]
+bg_color = Color(0.98, 0.45, 0.3, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 12
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1152, 40)
+
+[sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
+normal = Vector2(-1, 0)
+
+[node name="SoundShelf" type="Node2D"]
+script = ExtResource("game")
+target_time = 32.0
+page_url = "https://soundshelf.fm/mixes/side-b"
+
+[node name="Sleeve" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 0
+offset_top = -260
+offset_right = 1152
+offset_bottom = 660
+mouse_filter = 2
+color = Color(0.97, 0.94, 0.87, 1)
+
+[node name="Cover" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 0
+offset_top = -260
+offset_right = 1152
+offset_bottom = 270
+mouse_filter = 2
+color = Color(0.79, 0.85, 0.72, 1)
+
+[node name="Deck" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 0
+offset_top = 600
+offset_right = 1152
+offset_bottom = 660
+mouse_filter = 2
+color = Color(0.12, 0.12, 0.18, 1)
+
+[node name="Record" type="Panel" parent="."]
+z_index = -3
+offset_left = 44.0
+offset_top = 92.0
+offset_right = 164.0
+offset_bottom = 212.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("vinyl")
+
+[node name="Label" type="Panel" parent="Record"]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("record_label")
+
+[node name="Station" type="Label" parent="."]
+z_index = -2
+offset_left = 188
+offset_top = 96
+theme_override_colors/font_color = Color(0.12, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 23
+text = "SOUNDSHELF FM"
+
+[node name="MixTitle" type="Label" parent="."]
+z_index = -2
+offset_left = 185
+offset_top = 120
+theme_override_colors/font_color = Color(0.12, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 62
+text = "Side B Sessions"
+
+[node name="Track" type="Label" parent="."]
+z_index = -2
+offset_left = 45
+offset_top = 295
+theme_override_colors/font_color = Color(0.12, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 26
+text = "Up next   /   Night Bus"
+
+[node name="Cue" type="Label" parent="."]
+z_index = -2
+offset_left = 45
+offset_top = 344
+theme_override_colors/font_color = Color(0.12, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 18
+text = "Launch to the ad. Board the ON AIR ticker.\nJump over the virus and catch the ticker again."
+
+[node name="NowPlaying" type="Label" parent="."]
+z_index = -2
+offset_left = 36
+offset_top = 604
+theme_override_colors/font_color = Color(0.97, 0.94, 0.87, 1)
+theme_override_font_sizes/font_size = 19
+text = "ON AIR     /     Side B Sessions"
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(576, 620)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="PageEdges" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Left" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(4, 0)
+shape = SubResource("LeftEdge")
+
+[node name="Right" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(1148, 0)
+shape = SubResource("RightEdge")
+
+[node name="PreRoll" parent="." instance=ExtResource("ad")]
+position = Vector2(139, 514)
+size = Vector2(148, 86)
+text = "Skip intro?"
+
+[node name="CuePad" parent="." instance=ExtResource("pad")]
+position = Vector2(400, 584)
+launch_speed = 1790.0
+
+[node name="Label" parent="CuePad/Panel" index="0"]
+text = "Launch"
+
+[node name="MidRoll" parent="." instance=ExtResource("buffer")]
+position = Vector2(455, 356)
+size = Vector2(180, 78)
+fill_time = 1.0
+trigger_radius = 245.0
+ad_text = "Stream in hi-fi!"
+
+[node name="TickerRail" type="Line2D" parent="."]
+z_index = -3
+points = PackedVector2Array(620, 303, 940, 203)
+width = 3.0
+default_color = Color(0.52, 0.55, 0.48, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="OnAirTicker" parent="." instance=ExtResource("marquee")]
+position = Vector2(620, 287)
+
+[node name="SignalNoise" parent="." instance=ExtResource("virus")]
+position = Vector2(804, 200)
+radius = 21.0
+
+[node name="Encore" parent="." instance=ExtResource("buffer")]
+position = Vector2(998, 60)
+size = Vector2(135, 76)
+fill_time = 1.2
+trigger_radius = 230.0
+ad_text = "Buy the mix!"
+
+[node name="Player" parent="." instance=ExtResource("player")]
+z_index = 100
+position = Vector2(60, 539)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -150)
+scale = Vector2(2.4999998, 2.4999998)
+limit_left = 0
+limit_top = -258
+limit_right = 1152
+limit_bottom = 651
+position_smoothing_enabled = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("victory")]
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[editable path="CuePad"]
