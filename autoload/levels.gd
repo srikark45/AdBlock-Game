@@ -7,6 +7,8 @@ const LIST := [
 	{"site": "BargainBin", "title": "Shopping: Daily Deals", "path": "res://levels/page1_shopping.tscn"},
 	{"site": "Chirpr", "title": "Social: Your Feed", "path": "res://levels/page2_social.tscn"},
 	{"site": "The Daily Scroll", "title": "News: Breaking", "path": "res://levels/page3_news.tscn"},
+	{"site": "FolioWiki", "title": "Wiki: Citation Needed", "path": "res://levels/page4_wiki.tscn"},
+	{"site": "SoundShelf", "title": "Music: Side B Sessions", "path": "res://levels/page5_music.tscn"},
 ]
 
 const TITLE_SCREEN := "res://ui/title_screen.tscn"
