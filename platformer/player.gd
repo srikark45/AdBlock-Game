@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 const initial_speed = 250 # initial dash from a standstill
-const max_speed = 560
-const acceleration = 1400 # when moving foward
-const deceleration = 3600 # when moving backward
-const friction_per_s = 4000 # when not moving: stop quickly so landings are precise
-const air_factor = 0.75 # reduce accleration in midair
+const max_speed = 800
+const acceleration = 600 # when moving foward
+const deceleration = 1800 # when moving backward
+const friction_per_s = 1200 # when not moving
+const air_factor = 0.5 # reduce accleration in midair
 
 const run_anim_px_per_s = 50 * 24 # measured at 35*24, but fudged slightly
 
@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
 		pass # continue previous animation
 	elif is_on_floor():
 		match [int(sign(velocity.x)), int(sign(input_r))]:
-			[_, 0]:
+			[0, _], [_, 0]:
 				$AnimationPlayer.play("idle")
 			[1, -1], [-1, 1]:
 				$AnimationPlayer.play("floor-slide")
