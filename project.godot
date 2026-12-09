@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SaveData="*uid://b56lpjh76ll1k"
 Levels="*res://autoload/levels.gd"
 Sfx="*res://autoload/sfx.gd"
+Music="*uid://beyt7iqkvlikn"
 
 [display]
 
