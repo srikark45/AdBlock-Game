@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ads/ad.tscn" id="ad"]
+[ext_resource type="Script" uid="uid://vq6gg1lek03o" path="res://platformer/game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://denbayg3d3xfb" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://platformer/link.tscn" id="link"]
+[ext_resource type="PackedScene" uid="uid://bfvuahsl3hsbb" path="res://ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" uid="uid://cs3gab64wevu0" path="res://platformer/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://bj66hmd8wtily" path="res://ui/victory_screen.tscn" id="victory"]
+
+[ext_resource type="PackedScene" path="res://hazards/lethal_ad.tscn" id="malware"]
+
+[sub_resource type="RectangleShape2D" id="sidebar_shape"]
+size = Vector2(300, 690)
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1152, 40)
+
+[sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
+normal = Vector2(-1, 0)
+
+[node name="WikiPage" type="Node2D"]
+script = ExtResource("game")
+target_time = 40
+page_url = "https://folio.wiki/articles/citation-needed"
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 4.0
+offset_top = -258.0
+offset_right = 1148.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.977, 0.972, 0.945, 1)
+
+[node name="Banner" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 4.0
+offset_top = -258.0
+offset_right = 1148.0
+offset_bottom = -185.0
+mouse_filter = 2
+color = Color(0.12, 0.25, 0.23, 1)
+
+[node name="SiteName" type="Label" parent="Banner"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 14.0
+offset_right = 1100.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "FolioWiki   /   Citation Needed"
+vertical_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="."]
+z_index = -5
+offset_left = 4.0
+offset_top = 600.0
+offset_right = 1148.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="FooterText" type="Label" parent="Footer"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 1100.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "FolioWiki    /    Article archive    /    Citation Needed"
+
+[node name="Text" type="Label" parent="."]
+z_index = -2
+offset_left = 60.0
+offset_top = 405.0
+offset_right = 70.0
+offset_bottom = 450.0
+theme_override_colors/font_color = Color(0.17, 0.28, 0.26, 1)
+theme_override_font_sizes/font_size = 20
+text = "Overview\nJump into Contents. Release and press Jump again to kick off."
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(576, 620)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="PageEdges" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Left" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(4, 0)
+shape = SubResource("LeftEdge")
+
+[node name="Right" type="CollisionShape2D" parent="PageEdges"]
+position = Vector2(1148, 0)
+shape = SubResource("RightEdge")
+
+[node name="Contents" type="StaticBody2D" parent="."]
+position = Vector2(970, 255)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Contents"]
+shape = SubResource("sidebar_shape")
+
+[node name="Paper" type="ColorRect" parent="Contents"]
+offset_left = -150.0
+offset_top = -345.0
+offset_right = 150.0
+offset_bottom = 345.0
+mouse_filter = 2
+color = Color(0.85, 0.9, 0.85, 1)
+
+[node name="Spine" type="ColorRect" parent="Contents/Paper"]
+offset_right = 7.0
+offset_bottom = 690.0
+mouse_filter = 2
+color = Color(0.24, 0.38, 0.32, 1)
+
+[node name="Index" type="Label" parent="Contents/Paper"]
+offset_left = 25.0
+offset_top = 420.0
+theme_override_colors/font_color = Color(0.15, 0.27, 0.22, 1)
+theme_override_font_sizes/font_size = 24
+text = "Contents\n\n1   Overview\n2   Edit history\n3   References"
+
+[node name="EditHistory" parent="." instance=ExtResource("link")]
+position = Vector2(452, 294)
+text = "Edit history and revisions"
+
+[node name="References" parent="." instance=ExtResource("link")]
+position = Vector2(470, 67)
+text = "References and sources"
+
+[node name="OverviewAd" parent="." instance=ExtResource("ad")]
+position = Vector2(555, 522)
+size = Vector2(247, 78)
+text = "Buy an instant citation!"
+
+[node name="HistoryAd" parent="." instance=ExtResource("ad")]
+position = Vector2(280, 300)
+size = Vector2(159, 68)
+text = "Rent a cite!"
+
+[node name="ReferenceAd" parent="." instance=ExtResource("ad")]
+position = Vector2(276, 73)
+size = Vector2(177, 68)
+text = "Buy reviews"
+
+[node name="Malware" parent="." instance=ExtResource("malware")]
+position = Vector2(651, 8)
+size = Vector2(132, 54)
+text = "Download full article"
+patrol = Vector2(0, -178)
+patrol_time = 2.6
+
+[node name="Player" parent="." instance=ExtResource("player")]
+z_index = 100
+position = Vector2(445, 540)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -150)
+scale = Vector2(2.4999998, 2.4999998)
+limit_left = 0
+limit_top = -258
+limit_right = 1152
+limit_bottom = 651
+position_smoothing_enabled = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("victory")]
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
